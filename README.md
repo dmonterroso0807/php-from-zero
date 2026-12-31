@@ -59,7 +59,10 @@ php arreglos.php
 
 ```text
 php-from-zero/
+├── .gitignore
 ├── arreglos.php   # Práctica de arreglos asociativos, foreach y funciones tipadas
+├── funciones.php  # Funciones tipadas y cálculo de estado/promedio
+├── index.php      # Punto de entrada / pruebas locales en Herd
 └── README.md
 ```
 
