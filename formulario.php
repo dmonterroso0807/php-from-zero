@@ -2,6 +2,7 @@
 <form method="POST">
     <!-- Campo de texto; el atributo name="nombre" define la clave que llegará en $_POST["nombre"] -->
     Nombre: <input type="text" name="nombre" required>
+    Nota: <input type="number" name="nota" min="0" max="100" required>
     <!-- Botón que dispara el envío del formulario al servidor -->
     <button type="submit">Enviar</button>
 </form>
@@ -18,9 +19,20 @@
  * - Por qué htmlspecialchars(): escapa caracteres especiales (<, >, ", ', &) para mitigar XSS
  *   y que el navegador no ejecute código inyectado.
  */
+
+// Reutiliza la función tipada de tu archivo helpers.php (ajusta la ruta si cambia)
+require_once __DIR__ . "/helpers.php";
+
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     // Obtiene $_POST["nombre"] (o "" si falta) y limpia caracteres HTML antes de imprimir
     $nombre = htmlspecialchars($_POST["nombre"] ?? "");
-    // Interpola la variable dentro de comillas dobles para mostrar el saludo
-    echo "Hola, $nombre";
+    $notaRaw = $_POST["nota"] ?? null;
+
+    if (!is_numeric($notaRaw) || (float) $notaRaw < 0 || (float) $notaRaw > 100) {
+        echo "La nota debe ser un número entre 0 y 100.";
+    } else {
+        $nota = (int) $notaRaw;
+        $estado = obtenerEstado($nota);
+        echo "Hola, $nombre. Tu nota es $nota y tu estado es: $estado.";
+    }
 }
