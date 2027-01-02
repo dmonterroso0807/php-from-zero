@@ -20,7 +20,7 @@ Construir una base sólida en PHP desde cero mediante scripts prácticos, compar
 - [x] **Funciones tipadas:** Parámetros tipados (`int`, `array`) y tipos de retorno (`: string`, `: float`).
 - [x] **Funciones nativas:** Uso de `count()`, `array_sum()` y `number_format()`.
 - [x] **Formularios y seguridad básica:** Flujo `$_SERVER["REQUEST_METHOD"] === "POST"`, claves de `$_POST`, _null coalescing_ (`??`) y escape de salida con `htmlspecialchars()`.
-- [x] **Reutilización de código:** Carga de funciones con `require_once` y separación entre definiciones y ejecución.
+- [x] **Reutilización de código:** Carga de funciones con `require_once` y separación entre definiciones (`helpers.php`) y ejecución.
 - [x] **POO en PHP 8+:** Clases, _constructor property promotion_, métodos tipados y arreglos de instancias (`Alumno`).
 
 ---
@@ -34,3 +34,49 @@ Construir una base sólida en PHP desde cero mediante scripts prácticos, compar
    ```text
    [http://php-from-zero.test/arreglos.php](http://php-from-zero.test/arreglos.php)
    ```
+   _(Asegúrate de usar `http://` si aún no tienes certificado SSL/HTTPS local configurado)._
+
+### Opción 2: Servidor integrado de PHP
+
+Desde la terminal, ubicado en la raíz del proyecto, ejecuta:
+
+```bash
+php -S localhost:8000
+```
+
+Luego abre `http://localhost:8000/arreglos.php` en tu navegador.
+
+### Opción 3: Ejecutar por consola (CLI)
+
+```bash
+php arreglos.php
+```
+
+---
+
+## 🛠️ Requisitos
+
+- **PHP 8.x+** (incluido en Laravel Herd)
+- **Visual Studio Code** (con la ruta de `php.exe` configurada en `settings.json`)
+
+---
+
+## 📁 Estructura del repositorio
+
+```text
+php-from-zero/
+├── .gitignore
+├── arreglos.php   # Práctica de arreglos asociativos, foreach y funciones tipadas
+├── clases.php     # Práctica de POO con clase Alumno y arreglos de objetos
+├── formulario.php # Envío POST, validación de rango (0-100) y escape XSS
+├── funciones.php  # Funciones tipadas y cálculo de estado/promedio
+├── helpers.php    # Funciones puras reutilizables (sin salidas ni ejecución directa)
+├── index.php      # Punto de entrada / pruebas locales en Herd
+└── README.md
+```
+
+---
+
+## 📝 Notas
+
+Este repositorio está en constante evolución a medida que avanzo desde los fundamentos hacia desarrollo web y frameworks en PHP.
